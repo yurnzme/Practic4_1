@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Електричний Калькулятор</string>
+    <string name="task_1">Завдання 1</string>
+    <string name="task_2">Завдання 2</string>
+    <string name="task_3">Завдання 3</string>
+    <string name="calculate">Розрахувати</string>
+    <string name="select_task">Виберіть завдання:</string>
+
+    <!-- Task 1 strings -->
+    <string name="task1_title">Завдання 1: Вибір кабелів для живлення підстанції</string>
+    <string name="short_circuit_current">Струм КЗ, Iк (кА)</string>
+    <string name="fault_duration">Фіктивний час вимикання струму КЗ, tф (с)</string>
+    <string name="transformer_power">Потужність ТП, P (кВ•А)</string>
+    <string name="calculated_load">Розрахункове навантаження, Sм (кВ•А)</string>
+    <string name="load_duration">Розрахункове навантаження, Tм (год)</string>
+    <string name="isolation_type">Тип ізоляції:</string>
+    <string name="conductor_material">Матеріал провідника:</string>
+
+    <!-- Task 2 strings -->
+    <string name="task2_title">Завдання 2: Струми КЗ на шинах 10 кВ ГПП</string>
+    <string name="short_circuit_power">Потужність КЗ, Sк (МВ•А)</string>
+    <string name="average_voltage">Середня номінальна напруга точки, Uс.н (кВ):</string>
+
+    <!-- Task 3 strings -->
+    <string name="task3_title">Завдання 3: Струми КЗ для підстанції ХПнЕМ</string>
+    <string name="normal_mode_r">Нормальний режим, Rс.н (Ом)</string>
+    <string name="normal_mode_x">Нормальний режим, Xс.н (Ом)</string>
+    <string name="minimal_mode_r">Мінімальний режим, Rс.min (Ом)</string>
+    <string name="minimal_mode_x">Мінімальний режим, Xс.min (Ом)</string>
+
+    <!-- Messages -->
+    <string name="fill_all_fields">Заповніть всі поля</string>
+    <string name="calculation_error">Помилка розрахунку</string>
+</resources>

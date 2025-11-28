@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Мобільний калькулятор"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary_dark"
+            android:gravity="center"
+            android:paddingBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Виберіть завдання:"
+            android:textSize="16sp"
+            android:textColor="@color/secondary_dark"
+            android:paddingBottom="8dp" />
+
+        <Spinner
+            android:id="@+id/spinnerTask"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/spinner_background"
+            android:padding="12dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ЗАВДАННЯ 1 -->
+        <LinearLayout
+            android:id="@+id/layoutTask1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Завдання 1: Вибір кабелів для живлення підстанції"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:paddingBottom="16dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Струм КЗ, Iк (кА)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etShortCircuitCurrent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Фіктивний час вимикання струму КЗ, tф (с)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etFaultDuration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Потужність ТП, P (кВ•А)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTransformerPower"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Розрахункове навантаження, Sм (кВ•А)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etCalculatedLoad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Розрахункове навантаження, Tм (год)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etLoadDuration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Тип ізоляції:"
+                android:textSize="16sp"
+                android:textColor="@color/secondary_dark"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp" />
+
+            <RadioGroup
+                android:id="@+id/rgIsolation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
+
+                <RadioButton
+                    android:id="@+id/rbUninsulated"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Неізольовані проводи і шини"
+                    android:textColor="@color/black" />
+
+                <RadioButton
+                    android:id="@+id/rbPaperRubberPVC"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Кабелі з паперовою і проводи з гумовою та полівінілхлоридною ізоляцією"
+                    android:textColor="@color/black"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/rbRubberPlastic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Кабелі з гумовою та пластмасовою ізоляцією"
+                    android:textColor="@color/black" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Матеріал провідника:"
+                android:textSize="16sp"
+                android:textColor="@color/secondary_dark"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp" />
+
+            <RadioGroup
+                android:id="@+id/rgMaterial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
+
+                <RadioButton
+                    android:id="@+id/rbCopper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Мідь"
+                    android:textColor="@color/black" />
+
+                <RadioButton
+                    android:id="@+id/rbAluminum"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Алюміній"
+                    android:textColor="@color/black"
+                    android:checked="true" />
+            </RadioGroup>
+
+            <Button
+                android:id="@+id/btnCalculate1"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Розрахувати"
+                android:textSize="18sp"
+                android:backgroundTint="@color/primary"
+                android:textColor="@color/white"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:id="@+id/tvResult1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/result_background"
+                android:padding="16dp"
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- ЗАВДАННЯ 2 -->
+        <LinearLayout
+            android:id="@+id/layoutTask2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Завдання 2: Струми КЗ на шинах 10 кВ ГПП"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:paddingBottom="16dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Потужність КЗ, Sк (МВ•А)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etShortCircuitPower"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Середня номінальна напруга точки, Uс.н (кВ):"
+                android:textSize="16sp"
+                android:textColor="@color/secondary_dark"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp" />
+
+            <RadioGroup
+                android:id="@+id/rgVoltage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
+
+                <RadioButton
+                    android:id="@+id/rbVoltage63"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="6.3 кВ"
+                    android:textColor="@color/black" />
+
+                <RadioButton
+                    android:id="@+id/rbVoltage105"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="10.5 кВ"
+                    android:textColor="@color/black"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/rbVoltage37"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="37 кВ"
+                    android:textColor="@color/black" />
+
+                <RadioButton
+                    android:id="@+id/rbVoltage115"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="115 кВ"
+                    android:textColor="@color/black" />
+
+                <RadioButton
+                    android:id="@+id/rbVoltage230"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="230 кВ"
+                    android:textColor="@color/black" />
+            </RadioGroup>
+
+            <Button
+                android:id="@+id/btnCalculate2"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Розрахувати"
+                android:textSize="18sp"
+                android:backgroundTint="@color/primary"
+                android:textColor="@color/white"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:id="@+id/tvResult2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/result_background"
+                android:padding="16dp"
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- ЗАВДАННЯ 3 -->
+        <LinearLayout
+            android:id="@+id/layoutTask3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Завдання 3: Струми КЗ для підстанції ХПнЕМ"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:paddingBottom="16dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Нормальний режим, Rс.н (Ом)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNormalModeR"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Нормальний режим, Xс.н (Ом)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNormalModeX"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Мінімальний режим, Rс.min (Ом)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMinimalModeR"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Мінімальний режим, Xс.min (Ом)"
+                app:boxBackgroundColor="@color/surface"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMinimalModeX"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button
+                android:id="@+id/btnCalculate3"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Розрахувати"
+                android:textSize="18sp"
+                android:backgroundTint="@color/primary"
+                android:textColor="@color/white"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:id="@+id/tvResult3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/result_background"
+                android:padding="16dp"
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
